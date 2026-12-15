@@ -8,6 +8,19 @@ TinyLLaMA is a lightweight inference engine designed to explore the fundamental 
 
 The project focuses on understanding how modern Transformer-based language models work at a low level, from model loading and tensor operations to autoregressive text generation.
 
+## Quick Start 
+
+```bash 
+mkdir models 
+cd models 
+
+# Download a supported model in GGUF format and place it 
+wget https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf
+
+# Build and run this inference engine with:
+make run
+```
+
 ## Features
 
 The project focuses on the following components:
