@@ -1,0 +1,6 @@
+-Wall
+-Wextra
+-I./include/
+-std=c17
+-xc
+

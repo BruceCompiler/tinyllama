@@ -1,0 +1,11 @@
+# build directories
+/bin/
+/build/
+
+# model files 
+/models/
+*.gguf
+
+# Compiled object files 
+*.o 
+*.obj 
