@@ -19,12 +19,20 @@ typedef struct
 
 #define GGUF_MAX_DIMS 4 
 
+/**
+ * @brief Length-prefixed string representation in GGUF file.
+ *
+ * Stores strings as length-data pair rather than null-terminated
+ */
 typedef struct 
 {
-    char* ptr;
-    u64   len;
+    u64 len;                ///< Length of the string in bytes 
+    char* ptr;              ///< Pointer to string data (not null-terminated)
 } GGUFString;
 
+/**
+ * @brief Tensor metadata entry in GGUF file.
+ */
 typedef struct 
 {
     GGUFString   name;                   ///< Tensor name (heap allocated)
@@ -34,7 +42,7 @@ typedef struct
     u64          offset;                 ///< Offset within tensor data region 
 } GGUFTensorInfo;
 
-
+/// Container for all supported GGUF value types.
 typedef union 
 {
     u8 uint8;
@@ -56,6 +64,9 @@ typedef union
     } arr;
 } GGUFValue;
 
+/**
+ * @brief Metadata key-value pair in GGUF file. 
+ */
 typedef struct 
 {
     GGUFString  key;
@@ -63,6 +74,7 @@ typedef struct
     GGUFValue   value;
 } GGUFMetaKV;
 
+/// GGUF tensor data type identifiers.
 typedef enum
 {
     GGML_TYPE_F32 = 0,
@@ -71,6 +83,7 @@ typedef enum
     GGML_TYPE_Q6_K = 14,
 } GGMLType;
 
+/// GGUF metadata value type identifiers. 
 typedef enum 
 {
     GGUF_TYPE_UINT8     = 0,
