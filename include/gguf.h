@@ -32,13 +32,15 @@ typedef struct
 
 /**
  * @brief Tensor metadata entry in GGUF file.
+ *
+ * Describe tensor name, shape, data type, and byte offset in data region
  */
 typedef struct 
 {
     GGUFString   name;                   ///< Tensor name (heap allocated)
     u32          n_dims;                 ///< Number of dimensions(1-4)
     u64          dims[GGUF_MAX_DIMS];    ///< Shape in each dimension 
-    u32          type;                   ///< GGMLType (quantization format)
+    u32          type;                   ///< Data type tag (GGMLType)
     u64          offset;                 ///< Offset within tensor data region 
 } GGUFTensorInfo;
 
@@ -66,12 +68,14 @@ typedef union
 
 /**
  * @brief Metadata key-value pair in GGUF file. 
+ *
+ * Stores key name, type tag, and corresponding value payload. 
  */
 typedef struct 
 {
-    GGUFString  key;
-    u32         type;
-    GGUFValue   value;
+    GGUFString  key;            ///< Metadata entry key name 
+    u32         type;           ///< Value type tag (GGUFTypeValue) 
+    GGUFValue   value;          ///< The actual value(scalar, string, or array)
 } GGUFMetaKV;
 
 /// GGUF tensor data type identifiers.
@@ -105,17 +109,17 @@ typedef enum
 /**
  * @brief Runtime handle for an opened GGUF model 
  *
- * Holds file mapping state and parsed header for tensor access. 
+ * Holds file mapping state, parsed header, metadata, and tensor descriptors
  */
 typedef struct 
 {
-    int             fd;              ///< Underlying fd (file descriptor)  
-    void*           data;            ///< Memory-mapped file contents  
-    size_t          size;            ///< File length in bytes  
-    GGUFHeader      hdr;             ///< Decoded header fields  
-    u64             tensor_data_offset;   ///< Byte position where tensor blob begins 
-    GGUFMetaKV*     metadata;       
-    GGUFTensorInfo* tensor;          ///< Array of tensor descriptors 
+    int             fd;                     ///< Underlying fd (file descriptor)  
+    void*           data;                   ///< mmap'd file contents  
+    size_t          size;                   ///< Total file size in byte  
+    GGUFHeader      hdr;                    ///< Parsed header fields  
+    u64             tensor_data_offset;     ///< Byte offset where tensor data region begins  
+    GGUFMetaKV*     metadata;               ///< Array of metadata key-value paris 
+    GGUFTensorInfo* tensor;                 ///< Array of tensor descriptors 
 } GGUFFile;
 
 /**
